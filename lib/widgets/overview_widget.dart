@@ -1,22 +1,24 @@
+import 'package:calorie_app/services/calorie_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class OverviewWidget extends StatelessWidget {
-  const OverviewWidget({
-    super.key,
-    required this.date,
-    required this.calorieGoal,
-  });
+  const OverviewWidget({super.key, required this.date});
 
   final DateTime date;
-  final int calorieGoal;
 
   @override
   Widget build(BuildContext context) {
+    final calorieModel = Provider.of<CalorieModel>(context);
+
+    double progressBarProgress =
+        calorieModel.caloriesEaten / calorieModel.dailyCalorieGoal;
+
     return Card(
       child: Padding(
         padding: EdgeInsetsGeometry.all(20),
         child: Column(
-          spacing: 20,
+          spacing: 30,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -27,28 +29,28 @@ class OverviewWidget extends StatelessWidget {
                   },
                   icon: Icon(Icons.arrow_back_sharp),
                 ),
-                Text('$date'),
+                Text('${date.year}-${date.month}-${date.day}'),
                 IconButton(
-                  onPressed: () {
-                    print("Increase Date");
-                  },
+                  onPressed: () {},
                   icon: Icon(Icons.arrow_forward_sharp),
                 ),
               ],
             ),
-            LinearProgressIndicator(value: 0.2),
+            LinearProgressIndicator(
+              minHeight: 30,
+              borderRadius: BorderRadiusDirectional.circular(20),
+              value: progressBarProgress,
+            ),
             Card(
-              margin: EdgeInsetsGeometry.all(4),
-              color: Colors.blue,
               elevation: 3,
               child: Padding(
-                padding: EdgeInsetsGeometry.all(20),
+                padding: EdgeInsetsGeometry.all(10),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    Text("Goal: $calorieGoal"),
-                    Text("Current: $calorieGoal"),
-                    Text("Remaining: $calorieGoal"),
+                    Text("Goal: ${calorieModel.dailyCalorieGoal}"),
+                    Text("Remaining: ${calorieModel.getCaloriesSum()}"),
+                    Text("Current: ${calorieModel.remainingCalories}"),
                   ],
                 ),
               ),
