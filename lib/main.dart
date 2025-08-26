@@ -1,9 +1,16 @@
 import 'package:calorie_app/homepage.dart';
+import 'package:calorie_app/services/calorie_model.dart';
 import 'package:flutter/material.dart';
 import 'package:calorie_app/navigation_bar.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(CalorieApp());
+  runApp(
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (cotext) => CalorieModel())],
+      child: CalorieApp(),
+    ),
+  );
 }
 
 class CalorieApp extends StatelessWidget {
