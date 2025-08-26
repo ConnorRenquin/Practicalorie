@@ -22,22 +22,16 @@ class OverviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CalorieModel>(
-      builder: (context, calorieModel, child) {
-        // Get the list of calorie items for the selected date
-        List<CalorieItem> todaysItems = calorieModel.calorieDiary;
-
-        return ListView(
-          padding: const EdgeInsets.all(5), // Fixed: Use EdgeInsets
-          children: [
-            OverviewWidget(date: DateHelpers.getCurrentDate()),
-            // Fixed: Iterate over the actual list and use proper widget constructor
-            ...todaysItems.map(
-              (calorieItem) => FoodWidget(calorieItem: calorieItem),
-            ),
-          ],
-        );
-      },
+    final calorieModel = Provider.of<CalorieModel>(context);
+    List<CalorieItem> todaysItems = calorieModel.calorieDiary;
+    return ListView(
+      padding: const EdgeInsets.all(5), // Fixed: Use EdgeInsets
+      children: [
+        OverviewWidget(date: DateHelpers.getCurrentDate()),
+        ...todaysItems.map(
+          (calorieItem) => FoodWidget(calorieItem: calorieItem),
+        ),
+      ],
     );
   }
 }
