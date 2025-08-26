@@ -1,10 +1,10 @@
+import 'package:calorie_app/services/calorie_model.dart';
 import 'package:flutter/material.dart';
 
 class FoodWidget extends StatelessWidget {
-  const FoodWidget({super.key, this.name = "Food", this.calories = 250});
+  const FoodWidget({super.key, required this.calorieItem});
 
-  final String name;
-  final int calories;
+  final CalorieItem calorieItem;
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +14,9 @@ class FoodWidget extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(name),
-            Text('$calories cals.'),
-            IconButton(
-              onPressed: () {
-                print("hello");
-              },
-              icon: Icon(Icons.close),
-            ),
+            Text('${calorieItem.name}'),
+            Text('${calorieItem.calories} cals.'),
+            IconButton(onPressed: () {}, icon: Icon(Icons.close)),
           ],
         ),
       ),
