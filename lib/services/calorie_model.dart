@@ -16,32 +16,24 @@ class CalorieItem {
 class CalorieModel extends ChangeNotifier {
   int dailyCalorieGoal = 3240;
   int get caloriesEaten => getCaloriesSum();
-  int get remainingCalories => dailyCalorieGoal - caloriesEaten; // Fixed typo
+  int get remainingCalories => dailyCalorieGoal - caloriesEaten;
   DateTime selectedDate = DateTime.now();
   List<CalorieItem> calorieDiary = [];
 
   void addCalorieItem(DateTime? date, CalorieItem calorieItem) {
     calorieDiary.add(calorieItem);
-
-    print("added calorie item");
-    for (CalorieItem calorieItem in calorieDiary) {
-      print(calorieItem.toString());
-    }
-    print(calorieDiary.length);
     notifyListeners();
   }
 
-  void removeCalorieItem(DateTime date, int id) {
+  void removeCalorieItem(CalorieItem calorieItem) {
     // Remove food from the specified datetime by id.
+    calorieDiary.remove(calorieItem);
     notifyListeners();
   }
 
   int getCaloriesSum() {
     int totalCalories = 0; // Fixed typo
-    List<CalorieItem>? ateFood = calorieDiary;
-    if (ateFood == null) return 0;
-
-    for (CalorieItem calorieItem in ateFood) {
+    for (CalorieItem calorieItem in calorieDiary) {
       totalCalories += calorieItem.calories ?? 0; // Fixed null safety
     }
     return totalCalories;
@@ -49,11 +41,11 @@ class CalorieModel extends ChangeNotifier {
 
   void clearDay(DateTime date) {
     // remove all entries from a day.
-    calorieDiary.remove(date);
     notifyListeners();
   }
 
   void moveCalorieItem(DateTime currentDate, int id, DateTime desiredDate) {
+    // move a calorieItem to a different DateTime.
     notifyListeners();
   }
 
