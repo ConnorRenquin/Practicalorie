@@ -1,7 +1,16 @@
+import 'package:calorie_app/services/calorie_model.dart';
+import 'package:calorie_app/services/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class CalorieFormData {
+  String? name;
+  int? calories;
+  CalorieFormData({this.name, this.calories});
+}
 
 class CalorieDialogWidget extends StatelessWidget {
-  const CalorieDialogWidget({super.key});
+  CalorieFormData calorieFormData = CalorieFormData();
 
   @override
   Widget build(BuildContext context) {
@@ -10,26 +19,58 @@ class CalorieDialogWidget extends StatelessWidget {
       insetPadding: EdgeInsets.all(20),
       child: Padding(
         padding: EdgeInsetsGeometry.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: 20,
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'Food',
-                border: OutlineInputBorder(),
+        child: Form(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            spacing: 20,
+            children: [
+              Text("Add item"),
+              TextField(
+                autofocus: true,
+                decoration: InputDecoration(
+                  labelText: 'Food/Exercise',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (value) {
+                  calorieFormData.name = value;
+                },
               ),
-            ),
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'Calories',
-                border: OutlineInputBorder(),
+              TextField(
+                decoration: InputDecoration(
+                  labelText: 'Calories',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                onChanged: (value) {
+                  calorieFormData.calories = int.parse(value);
+                },
               ),
-            ),
-            CloseButton(),
-          ],
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Provider.of<CalorieModel>(
+                        context,
+                        listen: false,
+                      ).addCalorieItem(
+                        DateHelpers.getCurrentDate(),
+                        CalorieItem(
+                          id: 2,
+                          name: calorieFormData.name,
+                          calories: calorieFormData.calories,
+                        ),
+                      );
+                    },
+                    child: Text("Submit"),
+                  ),
+                  CloseButton(),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
