@@ -1,5 +1,6 @@
 import 'package:calorie_app/services/calorie_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class FoodWidget extends StatelessWidget {
   const FoodWidget({super.key, required this.calorieItem});
@@ -8,6 +9,7 @@ class FoodWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final calorieModel = Provider.of<CalorieModel>(context);
     return Card(
       child: Padding(
         padding: EdgeInsetsGeometry.all(20),
@@ -16,7 +18,12 @@ class FoodWidget extends StatelessWidget {
           children: [
             Text('${calorieItem.name}'),
             Text('${calorieItem.calories} cals.'),
-            IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+            IconButton(
+              onPressed: () {
+                calorieModel.removeCalorieItem(calorieItem);
+              },
+              icon: Icon(Icons.close),
+            ),
           ],
         ),
       ),
