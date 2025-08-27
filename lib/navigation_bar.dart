@@ -1,5 +1,5 @@
+import 'package:calorie_app/dialogs/quick_add_dialog.dart';
 import 'package:calorie_app/models/page_model.dart';
-import 'package:calorie_app/dialogs/calorie_item_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -24,7 +24,7 @@ class CustomNavigationBar extends StatelessWidget {
             onPressed: () {
               showDialog(
                 context: context,
-                builder: (context) => CalorieDialogWidget(),
+                builder: (context) => QuickAddDialog(),
               );
             },
           ),
