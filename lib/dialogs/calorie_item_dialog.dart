@@ -1,22 +1,15 @@
-import 'package:calorie_app/models/calorie_model.dart';
+import 'package:calorie_app/models/custom_calorie_items_model.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
-import 'package:calorie_app/services/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class CalorieFormData {
-  String? name;
-  int? calories;
-  CalorieFormData({this.name, this.calories});
-}
-
-class CalorieDialogWidget extends StatelessWidget {
-  CalorieDialogWidget({super.key});
-
-  final CalorieFormData calorieFormData = CalorieFormData();
+class CalorieItemDialog extends StatelessWidget {
+  const CalorieItemDialog({super.key});
 
   @override
   Widget build(BuildContext context) {
+    String name = '';
+    int calories = 0;
     return Dialog(
       alignment: Alignment.center,
       insetPadding: EdgeInsets.all(20),
@@ -40,7 +33,7 @@ class CalorieDialogWidget extends StatelessWidget {
                   border: OutlineInputBorder(),
                 ),
                 onChanged: (value) {
-                  calorieFormData.name = value;
+                  name = value;
                 },
               ),
               TextField(
@@ -50,7 +43,7 @@ class CalorieDialogWidget extends StatelessWidget {
                 ),
                 keyboardType: TextInputType.number,
                 onChanged: (value) {
-                  calorieFormData.calories = int.parse(value);
+                  calories = int.parse(value);
                 },
               ),
               Row(
@@ -58,15 +51,11 @@ class CalorieDialogWidget extends StatelessWidget {
                 children: [
                   OutlinedButton(
                     onPressed: () {
-                      Provider.of<CalorieModel>(
+                      Provider.of<CustomCalorieItemsModel>(
                         context,
                         listen: false,
-                      ).addCalorieItem(
-                        DateHelpers.getCurrentDate(),
-                        CalorieItem(
-                          name: calorieFormData.name,
-                          calories: calorieFormData.calories,
-                        ),
+                      ).addNewCustomCalorieItem(
+                        CalorieItem(name: name, calories: calories),
                       );
                     },
                     child: Text('Submit'),
