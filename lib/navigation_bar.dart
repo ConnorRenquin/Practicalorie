@@ -31,7 +31,7 @@ class CustomNavigationBar extends StatelessWidget {
           IconButton(
             icon: Icon(Icons.home),
             onPressed: () {
-              pageModel.getPage(pageModel.homepage);
+              pageModel.getPage(pageModel.overviewPage);
             },
           ),
         ],
