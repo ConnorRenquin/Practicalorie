@@ -1,16 +1,5 @@
+import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:flutter/material.dart';
-
-class CalorieItem {
-  final int? id = 1;
-  final String? name;
-  final int? calories;
-  CalorieItem({this.name, this.calories});
-
-  @override
-  String toString() {
-    return "id: $id\nname: $name\ncalories: $calories";
-  }
-}
 
 class CalorieModel extends ChangeNotifier {
   int dailyCalorieGoal = 3240;
