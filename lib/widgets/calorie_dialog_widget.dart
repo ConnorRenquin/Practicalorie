@@ -28,7 +28,10 @@ class CalorieDialogWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             spacing: 20,
             children: [
-              Text("Add item"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [Text(''), Text("Add item"), CloseButton()],
+              ),
               TextField(
                 autofocus: true,
                 decoration: InputDecoration(
@@ -50,9 +53,9 @@ class CalorieDialogWidget extends StatelessWidget {
                 },
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  ElevatedButton(
+                  OutlinedButton(
                     onPressed: () {
                       Provider.of<CalorieModel>(
                         context,
@@ -60,15 +63,13 @@ class CalorieDialogWidget extends StatelessWidget {
                       ).addCalorieItem(
                         DateHelpers.getCurrentDate(),
                         CalorieItem(
-                          id: 2,
                           name: calorieFormData.name,
                           calories: calorieFormData.calories,
                         ),
                       );
                     },
-                    child: Text("Submit"),
+                    child: Text('Submit'),
                   ),
-                  CloseButton(),
                 ],
               ),
             ],
