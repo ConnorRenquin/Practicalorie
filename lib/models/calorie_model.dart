@@ -22,7 +22,7 @@ class CalorieModel extends ChangeNotifier {
   int getCaloriesSum() {
     int totalCalories = 0; // Fixed typo
     for (CalorieItem calorieItem in calorieDiary) {
-      totalCalories += calorieItem.calories ?? 0; // Fixed null safety
+      totalCalories += calorieItem.calories;
     }
     return totalCalories;
   }
