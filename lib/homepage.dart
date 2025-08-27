@@ -1,4 +1,4 @@
-import 'package:calorie_app/services/calorie_model.dart';
+import 'package:calorie_app/models/calorie_model.dart';
 import 'package:calorie_app/services/utils.dart';
 import 'package:calorie_app/widgets/food_widget.dart';
 import 'package:calorie_app/widgets/overview_widget.dart';

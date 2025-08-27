@@ -1,11 +1,10 @@
-import 'package:calorie_app/services/utils.dart';
 import 'package:flutter/material.dart';
 
 class CalorieItem {
-  final int? id;
+  final int? id = 1;
   final String? name;
   final int? calories;
-  CalorieItem({this.id, this.name, this.calories});
+  CalorieItem({this.name, this.calories});
 
   @override
   String toString() {

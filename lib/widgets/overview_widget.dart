@@ -1,4 +1,4 @@
-import 'package:calorie_app/services/calorie_model.dart';
+import 'package:calorie_app/models/calorie_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,7 +9,7 @@ class OverviewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final calorieModel = Provider.of<CalorieModel>(context);
+    final CalorieModel calorieModel = Provider.of<CalorieModel>(context);
 
     double progressBarProgress =
         calorieModel.caloriesEaten / calorieModel.dailyCalorieGoal;

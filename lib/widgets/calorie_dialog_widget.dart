@@ -1,4 +1,4 @@
-import 'package:calorie_app/services/calorie_model.dart';
+import 'package:calorie_app/models/calorie_model.dart';
 import 'package:calorie_app/services/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +10,9 @@ class CalorieFormData {
 }
 
 class CalorieDialogWidget extends StatelessWidget {
-  CalorieFormData calorieFormData = CalorieFormData();
+  CalorieDialogWidget({super.key});
+
+  final CalorieFormData calorieFormData = CalorieFormData();
 
   @override
   Widget build(BuildContext context) {
