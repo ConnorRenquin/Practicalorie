@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 
 class CalorieModel extends ChangeNotifier {
   int dailyCalorieGoal = 3240;
+  DateTime selectedDate = DateTime.now();
+
+  List<CalorieItem> calorieDiary = [];
+
   int get caloriesEaten => getCaloriesSum();
   int get remainingCalories => dailyCalorieGoal - caloriesEaten;
-  DateTime selectedDate = DateTime.now();
-  List<CalorieItem> calorieDiary = [];
 
   void addCalorieItem(DateTime? date, CalorieItem calorieItem) {
     calorieDiary.add(calorieItem);
