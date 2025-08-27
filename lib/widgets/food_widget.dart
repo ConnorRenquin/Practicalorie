@@ -1,4 +1,4 @@
-import 'package:calorie_app/models/calorie_model.dart';
+import 'package:calorie_app/models/calorie_diary_model.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +10,14 @@ class FoodWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CalorieModel calorieModel = Provider.of<CalorieModel>(context);
+    final CalorieDiaryModel calorieDiaryModel = Provider.of<CalorieDiaryModel>(
+      context,
+    );
+
+    Icon itemIcon = calorieItem.calories < 0
+        ? Icon(Icons.line_weight)
+        : Icon(Icons.fastfood);
+
     return Card(
       child: Padding(
         padding: EdgeInsetsGeometry.all(10),
@@ -20,6 +27,7 @@ class FoodWidget extends StatelessWidget {
             Row(
               spacing: 10,
               children: [
+                itemIcon,
                 Text(
                   '${calorieItem.name}',
                   style: TextStyle(
@@ -37,11 +45,12 @@ class FoodWidget extends StatelessWidget {
                 ),
               ],
             ),
-            IconButton(
+            OutlinedButton.icon(
               onPressed: () {
-                calorieModel.removeCalorieItem(calorieItem);
+                calorieDiaryModel.addCalorieItem(DateTime.now(), calorieItem);
               },
-              icon: Icon(Icons.close),
+              icon: Icon(Icons.add),
+              label: Text("Add"),
             ),
           ],
         ),

@@ -1,7 +1,7 @@
 import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:flutter/material.dart';
 
-class CalorieModel extends ChangeNotifier {
+class CalorieDiaryModel extends ChangeNotifier {
   int dailyCalorieGoal = 3240;
   DateTime selectedDate = DateTime.now();
 
