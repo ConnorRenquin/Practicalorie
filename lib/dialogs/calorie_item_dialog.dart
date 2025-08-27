@@ -1,4 +1,5 @@
 import 'package:calorie_app/models/calorie_model.dart';
+import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:calorie_app/services/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
