@@ -51,8 +51,9 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pageModel = Provider.of<PageModel>(context);
     return Scaffold(
-      body: Homepage(),
+      body: pageModel.currentPage,
       bottomNavigationBar: CustomNavigationBar(),
     );
   }
