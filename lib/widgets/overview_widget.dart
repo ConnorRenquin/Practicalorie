@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class OverviewWidget extends StatelessWidget {
-  const OverviewWidget({super.key, required this.date});
-
-  final DateTime date;
+  const OverviewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    DateTime date = DateTime.now();
     final CalorieModel calorieModel = Provider.of<CalorieModel>(context);
 
     double progressBarProgress =
