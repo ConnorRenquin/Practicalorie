@@ -13,12 +13,30 @@ class FoodWidget extends StatelessWidget {
     final CalorieModel calorieModel = Provider.of<CalorieModel>(context);
     return Card(
       child: Padding(
-        padding: EdgeInsetsGeometry.all(20),
+        padding: EdgeInsetsGeometry.all(10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('${calorieItem.name}'),
-            Text('${calorieItem.calories} cals.'),
+            Row(
+              spacing: 10,
+              children: [
+                Text(
+                  '${calorieItem.name}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    height: 2,
+                    letterSpacing: 1.5,
+                    fontSize: 20,
+                  ),
+                  textAlign: TextAlign.end,
+                ),
+                Text(
+                  '${calorieItem.calories} cals.',
+                  style: TextStyle(fontWeight: FontWeight.w200, fontSize: 15),
+                  textAlign: TextAlign.end,
+                ),
+              ],
+            ),
             IconButton(
               onPressed: () {
                 calorieModel.removeCalorieItem(calorieItem);
