@@ -1,0 +1,16 @@
+apiKey = xxxx
+
+### Test
+GET http://api.nal.usda.gov/fdc/v1/foods/list
+X-Api-Key: {{apiKey}}
+
+### Single
+GET http://api.nal.usda.gov/fdc/v1/food/325871
+X-Api-Key: {{apiKey}}
+
+### Open Food DB
+GET https://world.openfoodfacts.net/api/v2/product/3017624010701
+
+
+### Open Food DB
+GET https://world.openfoodfacts.net/api/v2/product/099482496395
