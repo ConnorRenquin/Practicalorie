@@ -35,6 +35,8 @@ class PantryPage extends StatelessWidget {
     final CustomCalorieItemsModel customCalorieItemsModel =
         Provider.of<CustomCalorieItemsModel>(context);
 
+    customCalorieItemsModel.loadData();
+
     return Column(
       children: [
         OverviewWidget(),
