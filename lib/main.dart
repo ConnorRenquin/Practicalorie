@@ -4,8 +4,12 @@ import 'package:calorie_app/models/page_model.dart';
 import 'package:flutter/material.dart';
 import 'package:calorie_app/navigation_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
+  sqfliteFfiInit();
+  databaseFactory = databaseFactoryFfi;
+
   runApp(
     MultiProvider(
       providers: [
