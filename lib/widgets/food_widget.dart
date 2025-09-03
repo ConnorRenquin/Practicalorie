@@ -1,60 +1,66 @@
-import 'package:calorie_app/models/calorie_diary_model.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
+import 'package:calorie_app/providers/calorie_items_provider.dart';
+import 'package:calorie_app/providers/calorie_diary_provider.dart';
+import 'package:calorie_app/dao/calorie_diary_dao.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class FoodWidget extends StatelessWidget {
+  final CalorieItem calorieItem;
+
   const FoodWidget({super.key, required this.calorieItem});
 
-  final CalorieItem calorieItem;
+  Future<void> _addToDiary(BuildContext context) async {
+    final diaryProvider = Provider.of<CalorieDiaryProvider>(context, listen: false);
+    final now = DateTime.now();
+    final entry = CalorieDiaryEntry(
+      itemId: calorieItem.id!,
+      date: now.toIso8601String().substring(0, 10),
+      createdAt: now.toIso8601String(),
+    );
+    await diaryProvider.addDiaryEntry(entry);
+    // Optionally show a snackbar or feedback
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${calorieItem.name} added to diary')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final CalorieDiaryModel calorieDiaryModel = Provider.of<CalorieDiaryModel>(
-      context,
-    );
-
-    Icon itemIcon = calorieItem.calories < 0
-        ? Icon(Icons.line_weight)
-        : Icon(Icons.fastfood);
-
-    return Card(
-      child: Padding(
-        padding: EdgeInsetsGeometry.all(10),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              spacing: 10,
-              children: [
-                itemIcon,
-                Text(
-                  '${calorieItem.name}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    height: 2,
-                    letterSpacing: 1.5,
-                    fontSize: 20,
-                  ),
-                  textAlign: TextAlign.end,
-                ),
-                Text(
-                  '${calorieItem.calories} cals.',
-                  style: TextStyle(fontWeight: FontWeight.w200, fontSize: 15),
-                  textAlign: TextAlign.end,
-                ),
-              ],
-            ),
-            OutlinedButton.icon(
-              onPressed: () {
-                calorieDiaryModel.addCalorieItem(DateTime.now(), calorieItem);
-              },
-              icon: Icon(Icons.add),
-              label: Text("Add"),
-            ),
-          ],
-        ),
+    return ListTile(
+      title: Text(calorieItem.name),
+      subtitle: Text('${calorieItem.calories} kcal'),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            tooltip: 'Add to diary',
+            onPressed: () => _addToDiary(context),
+          ),
+          IconButton(
+            icon: const Icon(Icons.edit),
+            onPressed: () async {
+              // Show your edit dialog here and get the updated item
+              // For example:
+              // final updatedItem = await showDialog<CalorieItem>(...);
+              // if (updatedItem != null) {
+              //   Provider.of<CalorieItemsProvider>(context, listen: false)
+              //       .addCalorieItem(updatedItem);
+              // }
+              // ...existing code for showing edit dialog...
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.delete),
+            onPressed: () {
+              Provider.of<CalorieItemsProvider>(context, listen: false)
+                  .removeCalorieItem(calorieItem.id!);
+            },
+          ),
+        ],
       ),
     );
   }
 }
+
