@@ -1,6 +1,8 @@
 import 'package:calorie_app/models/calorie_diary_model.dart';
 import 'package:calorie_app/models/custom_calorie_items_model.dart';
 import 'package:calorie_app/models/page_model.dart';
+import 'package:calorie_app/providers/calorie_items_provider.dart';
+import 'package:calorie_app/providers/calorie_diary_provider.dart'; // Add this import
 import 'package:flutter/material.dart';
 import 'package:calorie_app/navigation_bar.dart';
 import 'package:provider/provider.dart';
@@ -15,7 +17,8 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (cotext) => CalorieDiaryModel()),
         ChangeNotifierProvider(create: (context) => PageModel()),
-        ChangeNotifierProvider(create: (context) => CustomCalorieItemsModel()),
+        ChangeNotifierProvider(create: (context) => CalorieItemsProvider()),
+        ChangeNotifierProvider(create: (context) => CalorieDiaryProvider()),
       ],
       child: CalorieApp(),
     ),
