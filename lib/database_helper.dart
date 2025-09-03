@@ -1,5 +1,4 @@
 import 'package:calorie_app/dao/calorie_items_dao.dart';
-import 'package:calorie_app/models/custom_calorie_items_model.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -20,10 +19,6 @@ class DatabaseHelper {
       version: 1,
       singleInstance: true,
       onCreate: onCreate,
-      onOpen: (database) async {
-        print(path);
-        print("📂 Database opened");
-      },
     );
     return db;
   }
