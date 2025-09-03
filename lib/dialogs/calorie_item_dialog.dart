@@ -1,34 +1,44 @@
-import 'package:calorie_app/models/custom_calorie_items_model.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
+import 'package:calorie_app/providers/calorie_items_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class CalorieItemDialog extends StatelessWidget {
+class CalorieItemDialog extends StatefulWidget {
   const CalorieItemDialog({super.key});
 
   @override
+  State<CalorieItemDialog> createState() => _CalorieItemDialogState();
+}
+
+class _CalorieItemDialogState extends State<CalorieItemDialog> {
+  String name = '';
+  int calories = 0;
+
+  @override
   Widget build(BuildContext context) {
-    String name = '';
-    int calories = 0;
     return Dialog(
       alignment: Alignment.center,
-      insetPadding: EdgeInsets.all(20),
+      insetPadding: const EdgeInsets.all(20),
       child: Padding(
-        padding: EdgeInsetsGeometry.all(20),
+        padding: const EdgeInsets.all(20),
         child: Form(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
-            spacing: 20,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [Text(''), Text("Add item"), CloseButton()],
+                children: [
+                  const Text(''),
+                  const Text("Add item"),
+                  const CloseButton(),
+                ],
               ),
+              const SizedBox(height: 20),
               TextField(
                 autofocus: true,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Food/Exercise',
                   border: OutlineInputBorder(),
                 ),
@@ -36,29 +46,34 @@ class CalorieItemDialog extends StatelessWidget {
                   name = value;
                 },
               ),
+              const SizedBox(height: 20),
               TextField(
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Calories',
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.number,
                 onChanged: (value) {
-                  calories = int.parse(value);
+                  calories = int.tryParse(value) ?? 0;
                 },
               ),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   OutlinedButton(
-                    onPressed: () {
-                      Provider.of<CustomCalorieItemsModel>(
-                        context,
-                        listen: false,
-                      ).addNewCustomCalorieItem(
-                        CalorieItem(name: name, calories: calories),
-                      );
+                    onPressed: () async {
+                      if (name.isNotEmpty && calories > 0) {
+                        await Provider.of<CalorieItemsProvider>(
+                          context,
+                          listen: false,
+                        ).addCalorieItem(
+                          CalorieItem(name: name, calories: calories),
+                        );
+                        Navigator.of(context).pop();
+                      }
                     },
-                    child: Text('Submit'),
+                    child: const Text('Submit'),
                   ),
                 ],
               ),
