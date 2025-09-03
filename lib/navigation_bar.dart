@@ -1,5 +1,4 @@
 import 'package:calorie_app/dialogs/barcode_dialog.dart';
-import 'package:calorie_app/dialogs/quick_add_dialog.dart';
 import 'package:calorie_app/models/page_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
