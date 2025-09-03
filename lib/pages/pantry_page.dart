@@ -1,24 +1,51 @@
 import 'package:calorie_app/dialogs/calorie_item_dialog.dart';
-import 'package:calorie_app/models/custom_calorie_items_model.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
+import 'package:calorie_app/providers/calorie_items_provider.dart';
 import 'package:calorie_app/widgets/food_widget.dart';
 import 'package:calorie_app/widgets/overview_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class PantryPage extends StatelessWidget {
+class PantryPage extends StatefulWidget {
   const PantryPage({super.key});
+
+  @override
+  State<PantryPage> createState() => _PantryPageState();
+}
+
+class _PantryPageState extends State<PantryPage> {
+  bool _initialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_initialized) {
+      Provider.of<CalorieItemsProvider>(context, listen: false).loadData();
+      _initialized = true;
+    }
+  }
 
   Widget createList(String title, List<CalorieItem> calorieItems) {
     return Expanded(
       child: Card(
         child: Column(
           children: [
+            if (title.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(5),
                 children: [
-                  ...(calorieItems).map(
+                  ...calorieItems.map(
                     (calorieItem) => FoodWidget(calorieItem: calorieItem),
                   ),
                 ],
@@ -32,34 +59,18 @@ class PantryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CustomCalorieItemsModel customCalorieItemsModel =
-        Provider.of<CustomCalorieItemsModel>(context);
-
-    customCalorieItemsModel.loadData();
-
+    CalorieItemsProvider calorieItemsProvider =
+        Provider.of<CalorieItemsProvider>(context);
     return Column(
       children: [
-        OverviewWidget(),
+        const OverviewWidget(),
         Expanded(
           child: Column(
-            children: [
-              createList(
-                "Consumption",
-                customCalorieItemsModel.customCalorieItems[CalorieItemType
-                        .consumption] ??
-                    [],
-              ),
-              createList(
-                "Expenditure",
-                customCalorieItemsModel.customCalorieItems[CalorieItemType
-                        .expenditure] ??
-                    [],
-              ),
-            ],
+            children: [createList("Items", calorieItemsProvider.calorieItems)],
           ),
         ),
         Padding(
-          padding: EdgeInsetsGeometry.all(10),
+          padding: const EdgeInsets.all(10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -68,11 +79,11 @@ class PantryPage extends StatelessWidget {
                 onPressed: () {
                   showDialog(
                     context: context,
-                    builder: (context) => CalorieItemDialog(),
+                    builder: (context) => const CalorieItemDialog(),
                   );
                 },
-                icon: Icon(Icons.add),
-                label: Text("New"),
+                icon: const Icon(Icons.add),
+                label: const Text("New"),
               ),
             ],
           ),
