@@ -1,4 +1,5 @@
 import 'package:calorie_app/dao/calorie_items_dao.dart';
+import 'package:calorie_app/dao/calorie_diary_dao.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -26,6 +27,7 @@ class DatabaseHelper {
   Future<void> onCreate(Database database, int version) async {
     print("on create");
     await database.execute(CalorieItemsDAO.table);
+    await database.execute(CalorieDiaryDAO.table);
     // TODO Move to user_settings dao.
     await database.execute('''
       CREATE TABLE user_settings (
