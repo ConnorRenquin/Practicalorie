@@ -1,9 +1,8 @@
 import 'package:calorie_app/providers/calorie_diary_provider.dart';
-import 'package:calorie_app/dao/calorie_diary_dao.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:calorie_app/providers/calorie_items_provider.dart';
-import 'package:calorie_app/widgets/food_widget.dart';
 import 'package:calorie_app/widgets/overview_widget.dart';
+import 'package:calorie_app/widgets/overview_food_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -59,7 +58,10 @@ class _OverviewPageState extends State<OverviewPage> {
         ...entries.map((entry) {
           final calorieItem = itemMap[entry.itemId];
           if (calorieItem != null) {
-            return FoodWidget(calorieItem: calorieItem);
+            return OverviewFoodWidget(
+              calorieItem: calorieItem,
+              diaryEntry: entry,
+            );
           } else {
             return const SizedBox.shrink();
           }
