@@ -13,6 +13,9 @@ class CalorieItemDialog extends StatefulWidget {
 class _CalorieItemDialogState extends State<CalorieItemDialog> {
   String name = '';
   int calories = 0;
+  double? carbs;
+  double? protein;
+  double? fat;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +61,39 @@ class _CalorieItemDialogState extends State<CalorieItemDialog> {
                 },
               ),
               const SizedBox(height: 20),
+              TextField(
+                decoration: const InputDecoration(
+                  labelText: 'Carbs (g)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                onChanged: (value) {
+                  carbs = double.tryParse(value);
+                },
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                decoration: const InputDecoration(
+                  labelText: 'Protein (g)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                onChanged: (value) {
+                  protein = double.tryParse(value);
+                },
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                decoration: const InputDecoration(
+                  labelText: 'Fat (g)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                onChanged: (value) {
+                  fat = double.tryParse(value);
+                },
+              ),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -68,7 +104,13 @@ class _CalorieItemDialogState extends State<CalorieItemDialog> {
                           context,
                           listen: false,
                         ).addCalorieItem(
-                          CalorieItem(name: name, calories: calories),
+                          CalorieItem(
+                            name: name,
+                            calories: calories,
+                            carbs: carbs,
+                            protein: protein,
+                            fat: fat,
+                          ),
                         );
                         Navigator.of(context).pop();
                       }

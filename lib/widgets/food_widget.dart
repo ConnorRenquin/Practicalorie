@@ -30,8 +30,22 @@ class FoodWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      leading: calorieItem.thumbnailUrl != null
+          ? Image.network(calorieItem.thumbnailUrl!, width: 40, height: 40, fit: BoxFit.cover)
+          : null,
       title: Text(calorieItem.name),
-      subtitle: Text('${calorieItem.calories} kcal'),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${calorieItem.calories} kcal'),
+          if (calorieItem.carbs != null)
+            Text('Carbs: ${calorieItem.carbs}g'),
+          if (calorieItem.protein != null)
+            Text('Protein: ${calorieItem.protein}g'),
+          if (calorieItem.fat != null)
+            Text('Fat: ${calorieItem.fat}g'),
+        ],
+      ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -17,8 +17,19 @@ class CalorieItemsDAO {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
       calories INTEGER NOT NULL,
-      date TEXT NOT NULL,
-      created_at TEXT NOT NULL
+      date TEXT,
+      created_at TEXT,
+      brand TEXT,
+      categories TEXT,
+      quantity TEXT,
+      barcode TEXT,
+      thumbnail_url TEXT,
+      carbs REAL,
+      protein REAL,
+      fat REAL,
+      saturated_fat REAL,
+      sugars REAL,
+      salt REAL
     )
     ''';
 
@@ -40,14 +51,9 @@ class CalorieItemsDAO {
   Future<void> insertCalorieItem(CalorieItem calorieItem) async {
     try {
       Database db = await databaseHelper.database;
-      Map<String, dynamic> itemMap = {
-        'name': calorieItem.name,
-        'calories': calorieItem.calories,
-        'date':
-            calorieItem.date ??
-            DateTime.now().toIso8601String().substring(0, 10),
-        'created_at': DateTime.now().toIso8601String(),
-      };
+      Map<String, dynamic> itemMap = calorieItem.toMap();
+      // Remove id if null to avoid issues with auto-increment
+      if (itemMap['id'] == null) itemMap.remove('id');
       await db.insert(calorieItemsTable, itemMap);
     } catch (e) {
       print(e);
