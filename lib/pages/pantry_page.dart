@@ -1,8 +1,8 @@
 import 'package:calorie_app/dialogs/calorie_item_dialog.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:calorie_app/providers/calorie_items_provider.dart';
-import 'package:calorie_app/widgets/food_widget.dart';
 import 'package:calorie_app/widgets/overview_widget.dart';
+import 'package:calorie_app/widgets/pantry_food_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -53,7 +53,7 @@ class _PantryPageState extends State<PantryPage> {
                 padding: const EdgeInsets.all(5),
                 children: [
                   ...calorieItems.map(
-                    (calorieItem) => FoodWidget(
+                    (calorieItem) => PantryFoodWidget(
                       calorieItem: calorieItem,
                       diaryDate: _selectedDate,
                     ),
