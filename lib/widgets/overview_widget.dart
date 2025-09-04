@@ -1,4 +1,5 @@
-import 'package:calorie_app/models/calorie_diary_model.dart';
+import 'package:calorie_app/providers/calorie_diary_provider.dart';
+import 'package:calorie_app/providers/calorie_items_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,14 +66,36 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     widget.onDateChanged?.call(selectedDate);
   }
 
+  int _getDailyGoal(BuildContext context) {
+    // You can fetch this from user_settings DAO if needed, here we use a default value
+    return 2000;
+  }
+
+  int _getCaloriesEaten(BuildContext context) {
+    final diaryProvider = Provider.of<CalorieDiaryProvider>(context);
+    final itemsProvider = Provider.of<CalorieItemsProvider>(context, listen: false);
+
+    final Map<int, int> itemCalories = {
+      for (var item in itemsProvider.calorieItems) item.id!: item.calories
+    };
+
+    final selectedDateStr = selectedDate.toIso8601String().substring(0, 10);
+    final entries = diaryProvider.diaryEntries.where((entry) => entry.date == selectedDateStr);
+
+    int total = 0;
+    for (var entry in entries) {
+      final calories = itemCalories[entry.itemId];
+      if (calories != null) total += calories;
+    }
+    return total;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final CalorieDiaryModel calorieDiaryModel = Provider.of<CalorieDiaryModel>(
-      context,
-    );
-
-    double progressBarProgress =
-        calorieDiaryModel.caloriesEaten / calorieDiaryModel.dailyCalorieGoal;
+    final dailyGoal = _getDailyGoal(context);
+    final caloriesEaten = _getCaloriesEaten(context);
+    final remainingCalories = dailyGoal - caloriesEaten;
+    final progressBarProgress = dailyGoal > 0 ? caloriesEaten / dailyGoal : 0.0;
 
     return Card(
       child: Padding(
@@ -111,7 +134,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
               LinearProgressIndicator(
                 minHeight: 30,
                 borderRadius: BorderRadiusDirectional.circular(20),
-                value: progressBarProgress,
+                value: progressBarProgress.clamp(0.0, 1.0),
+                backgroundColor: Colors.grey.shade300,
+                color: progressBarProgress < 1.0 ? Colors.green : Colors.red,
               ),
               const SizedBox(height: 30),
               Card(
@@ -121,9 +146,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Text("Goal: ${calorieDiaryModel.dailyCalorieGoal}"),
-                      Text("Remaining: ${calorieDiaryModel.getCaloriesSum()}"),
-                      Text("Current: ${calorieDiaryModel.remainingCalories}"),
+                      Text("Goal: $dailyGoal"),
+                      Text("Eaten: $caloriesEaten"),
+                      Text("Remaining: $remainingCalories"),
                     ],
                   ),
                 ),
