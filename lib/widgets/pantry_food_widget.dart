@@ -1,3 +1,4 @@
+import 'package:calorie_app/dialogs/edit_calorie_item_dialog.dart';
 import 'package:calorie_app/objects/calorie_item.dart';
 import 'package:calorie_app/providers/calorie_items_provider.dart';
 import 'package:calorie_app/providers/calorie_diary_provider.dart';
@@ -56,8 +57,10 @@ class PantryFoodWidget extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit),
             onPressed: () async {
-              // Show your edit dialog here and get the updated item
-              // ...existing code for showing edit dialog...
+              showDialog(
+                context: context,
+                builder: (context) => EditCalorieItemDialog(calorieItem: calorieItem),
+              );
             },
           ),
           IconButton(

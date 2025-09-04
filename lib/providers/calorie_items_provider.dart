@@ -44,5 +44,14 @@ class CalorieItemsProvider extends ChangeNotifier {
       print(e);
     }
   }
+
+  Future<void> updateCalorieItem(CalorieItem updatedItem) async {
+    try {
+      await calorieItemsDAO.updateCalorieItem(updatedItem);
+      await loadData();
+    } catch (e) {
+      print(e);
+    }
+  }
 }
 

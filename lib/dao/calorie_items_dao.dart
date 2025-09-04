@@ -68,4 +68,19 @@ class CalorieItemsDAO {
       print(e);
     }
   }
+
+  Future<void> updateCalorieItem(CalorieItem calorieItem) async {
+    if (calorieItem.id == null) return;
+    try {
+      Database db = await databaseHelper.database;
+      await db.update(
+        calorieItemsTable,
+        calorieItem.toMap(),
+        where: "id = ?",
+        whereArgs: [calorieItem.id],
+      );
+    } catch (e) {
+      print(e);
+    }
+  }
 }
