@@ -77,4 +77,19 @@ class CalorieDiaryDAO {
       print(e);
     }
   }
+
+  Future<List<CalorieDiaryEntry>> getCalorieDiaryEntriesByDate(String date) async {
+    try {
+      Database db = await databaseHelper.database;
+      List<Map<String, dynamic>> items = await db.query(
+        calorieDiaryTable,
+        where: 'date = ?',
+        whereArgs: [date],
+        orderBy: 'created_at DESC',
+      );
+      return items.map((item) => CalorieDiaryEntry.fromMap(item)).toList();
+    } catch (e) {
+      return [];
+    }
+  }
 }

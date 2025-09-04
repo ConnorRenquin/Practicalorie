@@ -42,4 +42,8 @@ class CalorieDiaryProvider extends ChangeNotifier {
       print(e);
     }
   }
+
+  Future<List<CalorieDiaryEntry>> getEntriesByDate(String date) async {
+    return await calorieDiaryDAO.getCalorieDiaryEntriesByDate(date);
+  }
 }
