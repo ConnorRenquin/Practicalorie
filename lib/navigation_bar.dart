@@ -24,7 +24,7 @@ class CustomNavigationBar extends StatelessWidget {
             onPressed: () {
               showDialog(
                 context: context,
-                builder: (context) => BarcodeDialog(),
+                builder: (context) => const BarcodeDialog(), // Use the updated dialog
               );
             },
           ),
