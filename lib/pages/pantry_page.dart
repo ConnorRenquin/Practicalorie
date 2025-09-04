@@ -35,33 +35,36 @@ class _PantryPageState extends State<PantryPage> {
   Widget createList(String title, List<CalorieItem> calorieItems) {
     return Expanded(
       child: Card(
-        child: Column(
-          children: [
-            if (title.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+        margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        elevation: 3,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              if (title.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                 ),
-              ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(5),
-                children: [
-                  ...calorieItems.map(
-                    (calorieItem) => PantryFoodWidget(
-                      calorieItem: calorieItem,
-                      diaryDate: _selectedDate,
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(5),
+                  children: [
+                    ...calorieItems.map(
+                      (calorieItem) => PantryFoodWidget(
+                        calorieItem: calorieItem,
+                        diaryDate: _selectedDate,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

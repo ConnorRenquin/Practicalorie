@@ -29,48 +29,66 @@ class PantryFoodWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: calorieItem.thumbnailUrl != null
-          ? Image.network(calorieItem.thumbnailUrl!, width: 40, height: 40, fit: BoxFit.cover)
-          : null,
-      title: Text(calorieItem.name),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('${calorieItem.calories} kcal'),
-          if (calorieItem.carbs != null)
-            Text('Carbs: ${calorieItem.carbs}g'),
-          if (calorieItem.protein != null)
-            Text('Protein: ${calorieItem.protein}g'),
-          if (calorieItem.fat != null)
-            Text('Fat: ${calorieItem.fat}g'),
-        ],
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: 'Add to diary',
-            onPressed: () => _addToDiary(context),
-          ),
-          IconButton(
-            icon: const Icon(Icons.edit),
-            onPressed: () async {
-              showDialog(
-                context: context,
-                builder: (context) => EditCalorieItemDialog(calorieItem: calorieItem),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.delete),
-            onPressed: () {
-              Provider.of<CalorieItemsProvider>(context, listen: false)
-                  .removeCalorieItem(calorieItem.id!);
-            },
-          ),
-        ],
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: ListTile(
+        leading: calorieItem.thumbnailUrl != null
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  calorieItem.thumbnailUrl!,
+                  width: 48,
+                  height: 48,
+                  fit: BoxFit.cover,
+                ),
+              )
+            : Icon(Icons.fastfood, color: Theme.of(context).colorScheme.primary),
+        title: Text(
+          calorieItem.name,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${calorieItem.calories} kcal'),
+            if (calorieItem.carbs != null)
+              Text('Carbs: ${calorieItem.carbs}g'),
+            if (calorieItem.protein != null)
+              Text('Protein: ${calorieItem.protein}g'),
+            if (calorieItem.fat != null)
+              Text('Fat: ${calorieItem.fat}g'),
+          ],
+        ),
+        trailing: Wrap(
+          spacing: 4,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.add_circle_outline),
+              tooltip: 'Add to diary',
+              onPressed: () => _addToDiary(context),
+            ),
+            IconButton(
+              icon: const Icon(Icons.edit),
+              tooltip: 'Edit',
+              onPressed: () async {
+                showDialog(
+                  context: context,
+                  builder: (context) => EditCalorieItemDialog(calorieItem: calorieItem),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.delete),
+              tooltip: 'Delete',
+              onPressed: () {
+                Provider.of<CalorieItemsProvider>(context, listen: false)
+                    .removeCalorieItem(calorieItem.id!);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

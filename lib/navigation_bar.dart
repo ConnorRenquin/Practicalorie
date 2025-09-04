@@ -9,33 +9,39 @@ class CustomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pageModel = Provider.of<PageModel>(context);
-    return BottomAppBar(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          IconButton(
-            icon: Icon(Icons.food_bank_rounded),
-            onPressed: () {
-              pageModel.getPage(pageModel.pantryPage);
-            },
-          ),
-          IconButton(
-            icon: Icon(Icons.add),
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => const BarcodeDialog(), // Use the updated dialog
-              );
-            },
-          ),
-          IconButton(
-            icon: Icon(Icons.home),
-            onPressed: () {
-              pageModel.getPage(pageModel.overviewPage);
-            },
-          ),
-        ],
-      ),
+    return BottomNavigationBar(
+      type: BottomNavigationBarType.fixed,
+      currentIndex: pageModel.currentPage == pageModel.pantryPage
+          ? 0
+          : pageModel.currentPage == pageModel.overviewPage
+              ? 2
+              : 1,
+      onTap: (index) {
+        if (index == 0) {
+          pageModel.getPage(pageModel.pantryPage);
+        } else if (index == 1) {
+          showDialog(
+            context: context,
+            builder: (context) => const BarcodeDialog(),
+          );
+        } else if (index == 2) {
+          pageModel.getPage(pageModel.overviewPage);
+        }
+      },
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.food_bank_rounded),
+          label: 'Pantry',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.add),
+          label: 'Add',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Overview',
+        ),
+      ],
     );
   }
 }

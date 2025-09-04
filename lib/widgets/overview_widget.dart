@@ -98,63 +98,81 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     final progressBarProgress = dailyGoal > 0 ? caloriesEaten / dailyGoal : 0.0;
 
     return Card(
+      margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      elevation: 3,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton(
-                    onPressed: () => _changeDate(-1),
-                    icon: const Icon(Icons.arrow_back_sharp),
-                  ),
-                  InkWell(
-                    onTap: () => _pickDate(context),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Text(
-                        '${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          decoration: TextDecoration.underline,
-                        ),
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back_sharp),
+                  onPressed: () => _changeDate(-1),
+                  tooltip: "Previous Day",
+                ),
+                InkWell(
+                  onTap: () => _pickDate(context),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Text(
+                      '${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => _changeDate(1),
-                    icon: const Icon(Icons.arrow_forward_sharp),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 30),
-              LinearProgressIndicator(
-                minHeight: 30,
-                borderRadius: BorderRadiusDirectional.circular(20),
-                value: progressBarProgress.clamp(0.0, 1.0),
-                backgroundColor: Colors.grey.shade300,
-                color: progressBarProgress < 1.0 ? Colors.green : Colors.red,
-              ),
-              const SizedBox(height: 30),
-              Card(
-                elevation: 3,
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Text("Goal: $dailyGoal"),
-                      Text("Eaten: $caloriesEaten"),
-                      Text("Remaining: $remainingCalories"),
-                    ],
-                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.arrow_forward_sharp),
+                  onPressed: () => _changeDate(1),
+                  tooltip: "Next Day",
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            LinearProgressIndicator(
+              minHeight: 18,
+              borderRadius: BorderRadius.circular(12),
+              value: progressBarProgress.clamp(0.0, 1.0),
+              backgroundColor: Colors.grey.shade300,
+              color: progressBarProgress < 1.0 ? Colors.green : Colors.red,
+            ),
+            const SizedBox(height: 24),
+            Card(
+              elevation: 1,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Column(
+                      children: [
+                        Text("Goal", style: Theme.of(context).textTheme.labelMedium),
+                        Text("$dailyGoal", style: Theme.of(context).textTheme.titleMedium),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text("Eaten", style: Theme.of(context).textTheme.labelMedium),
+                        Text("$caloriesEaten", style: Theme.of(context).textTheme.titleMedium),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text("Remaining", style: Theme.of(context).textTheme.labelMedium),
+                        Text("$remainingCalories", style: Theme.of(context).textTheme.titleMedium),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

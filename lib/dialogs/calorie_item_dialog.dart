@@ -20,84 +20,84 @@ class _CalorieItemDialogState extends State<CalorieItemDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       alignment: Alignment.center,
-      insetPadding: const EdgeInsets.all(20),
+      insetPadding: const EdgeInsets.all(24),
       child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Form(
+        padding: const EdgeInsets.all(24),
+        child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(''),
-                  const Text("Add item"),
-                  const CloseButton(),
+                  const Spacer(),
+                  Text("Add Item", style: Theme.of(context).textTheme.titleLarge),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ],
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 autofocus: true,
                 decoration: const InputDecoration(
                   labelText: 'Food/Exercise',
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.fastfood),
                 ),
-                onChanged: (value) {
-                  name = value;
-                },
+                onChanged: (value) => name = value,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 decoration: const InputDecoration(
                   labelText: 'Calories',
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.local_fire_department),
                 ),
                 keyboardType: TextInputType.number,
-                onChanged: (value) {
-                  calories = int.tryParse(value) ?? 0;
-                },
+                onChanged: (value) => calories = int.tryParse(value) ?? 0,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 decoration: const InputDecoration(
                   labelText: 'Carbs (g)',
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.bubble_chart),
                 ),
                 keyboardType: TextInputType.number,
-                onChanged: (value) {
-                  carbs = double.tryParse(value);
-                },
+                onChanged: (value) => carbs = double.tryParse(value),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 decoration: const InputDecoration(
                   labelText: 'Protein (g)',
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.egg),
                 ),
                 keyboardType: TextInputType.number,
-                onChanged: (value) {
-                  protein = double.tryParse(value);
-                },
+                onChanged: (value) => protein = double.tryParse(value),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
               TextField(
                 decoration: const InputDecoration(
                   labelText: 'Fat (g)',
                   border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.oil_barrel),
                 ),
                 keyboardType: TextInputType.number,
-                onChanged: (value) {
-                  fat = double.tryParse(value);
-                },
+                onChanged: (value) => fat = double.tryParse(value),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
                     onPressed: () async {
                       if (name.isNotEmpty && calories > 0) {
                         await Provider.of<CalorieItemsProvider>(
