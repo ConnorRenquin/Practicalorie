@@ -7,15 +7,17 @@ import 'package:provider/provider.dart';
 
 class FoodWidget extends StatelessWidget {
   final CalorieItem calorieItem;
+  final DateTime? diaryDate;
 
-  const FoodWidget({super.key, required this.calorieItem});
+  const FoodWidget({super.key, required this.calorieItem, this.diaryDate});
 
   Future<void> _addToDiary(BuildContext context) async {
     final diaryProvider = Provider.of<CalorieDiaryProvider>(context, listen: false);
     final now = DateTime.now();
+    final entryDate = diaryDate ?? now;
     final entry = CalorieDiaryEntry(
       itemId: calorieItem.id!,
-      date: now.toIso8601String().substring(0, 10),
+      date: entryDate.toIso8601String().substring(0, 10),
       createdAt: now.toIso8601String(),
     );
     await diaryProvider.addDiaryEntry(entry);

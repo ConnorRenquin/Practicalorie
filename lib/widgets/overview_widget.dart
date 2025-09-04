@@ -3,14 +3,23 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class OverviewWidget extends StatefulWidget {
-  const OverviewWidget({super.key});
+  final DateTime? initialDate;
+  final ValueChanged<DateTime>? onDateChanged;
+
+  const OverviewWidget({super.key, this.initialDate, this.onDateChanged});
 
   @override
   State<OverviewWidget> createState() => _OverviewWidgetState();
 }
 
 class _OverviewWidgetState extends State<OverviewWidget> {
-  DateTime selectedDate = DateTime.now();
+  late DateTime selectedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedDate = widget.initialDate ?? DateTime.now();
+  }
 
   Future<void> _pickDate(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
@@ -23,7 +32,15 @@ class _OverviewWidgetState extends State<OverviewWidget> {
       setState(() {
         selectedDate = picked;
       });
+      widget.onDateChanged?.call(selectedDate);
     }
+  }
+
+  void _changeDate(int days) {
+    setState(() {
+      selectedDate = selectedDate.add(Duration(days: days));
+    });
+    widget.onDateChanged?.call(selectedDate);
   }
 
   @override
@@ -44,11 +61,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(
-                  onPressed: () {
-                    setState(() {
-                      selectedDate = selectedDate.subtract(const Duration(days: 1));
-                    });
-                  },
+                  onPressed: () => _changeDate(-1),
                   icon: const Icon(Icons.arrow_back_sharp),
                 ),
                 InkWell(
@@ -66,11 +79,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {
-                    setState(() {
-                      selectedDate = selectedDate.add(const Duration(days: 1));
-                    });
-                  },
+                  onPressed: () => _changeDate(1),
                   icon: const Icon(Icons.arrow_forward_sharp),
                 ),
               ],

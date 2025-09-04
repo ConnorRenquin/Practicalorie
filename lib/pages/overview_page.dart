@@ -16,6 +16,7 @@ class OverviewPage extends StatefulWidget {
 
 class _OverviewPageState extends State<OverviewPage> {
   bool _initialized = false;
+  DateTime _selectedDate = DateTime.now();
 
   @override
   void didChangeDependencies() {
@@ -27,26 +28,35 @@ class _OverviewPageState extends State<OverviewPage> {
     }
   }
 
+  void _onDateChanged(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final diaryProvider = Provider.of<CalorieDiaryProvider>(context);
     final itemsProvider = Provider.of<CalorieItemsProvider>(context, listen: false);
 
-    // Map itemId to CalorieItem for fast lookup
     final Map<int, CalorieItem> itemMap = {
       for (var item in itemsProvider.calorieItems) item.id!: item
     };
 
-    final todaysEntries = diaryProvider.diaryEntries.where((entry) {
-      final today = DateTime.now().toIso8601String().substring(0, 10);
-      return entry.date == today;
+    final selectedDateStr = _selectedDate.toIso8601String().substring(0, 10);
+    final entries = diaryProvider.diaryEntries.where((entry) {
+      return entry.date == selectedDateStr;
     }).toList();
 
     return ListView(
       padding: const EdgeInsets.all(5),
       children: [
-        const OverviewWidget(),
-        ...todaysEntries.map((entry) {
+        OverviewWidget(
+          key: const ValueKey('overview_widget'),
+          onDateChanged: _onDateChanged,
+          initialDate: _selectedDate,
+        ),
+        ...entries.map((entry) {
           final calorieItem = itemMap[entry.itemId];
           if (calorieItem != null) {
             return FoodWidget(calorieItem: calorieItem);

@@ -15,6 +15,7 @@ class PantryPage extends StatefulWidget {
 
 class _PantryPageState extends State<PantryPage> {
   bool _initialized = false;
+  DateTime _selectedDate = DateTime.now();
 
   @override
   void didChangeDependencies() {
@@ -23,6 +24,12 @@ class _PantryPageState extends State<PantryPage> {
       Provider.of<CalorieItemsProvider>(context, listen: false).loadData();
       _initialized = true;
     }
+  }
+
+  void _onDateChanged(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
   }
 
   Widget createList(String title, List<CalorieItem> calorieItems) {
@@ -46,7 +53,10 @@ class _PantryPageState extends State<PantryPage> {
                 padding: const EdgeInsets.all(5),
                 children: [
                   ...calorieItems.map(
-                    (calorieItem) => FoodWidget(calorieItem: calorieItem),
+                    (calorieItem) => FoodWidget(
+                      calorieItem: calorieItem,
+                      diaryDate: _selectedDate,
+                    ),
                   ),
                 ],
               ),
@@ -63,7 +73,11 @@ class _PantryPageState extends State<PantryPage> {
         Provider.of<CalorieItemsProvider>(context);
     return Column(
       children: [
-        const OverviewWidget(),
+        OverviewWidget(
+          key: const ValueKey('pantry_overview_widget'),
+          onDateChanged: _onDateChanged,
+          initialDate: _selectedDate,
+        ),
         Expanded(
           child: Column(
             children: [createList("Items", calorieItemsProvider.calorieItems)],
